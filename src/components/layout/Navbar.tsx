@@ -1,58 +1,129 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Menu, X } from "lucide-react"
+
+const links = [
+    { href: "/", label: "Home" },
+    { href: "/portfolio", label: "Works" },
+    { href: "/achievements", label: "Achievements" },
+    { href: "/#about", label: "About" },
+    { href: "/#contact", label: "Contact" },
+]
 
 export function Navbar() {
     const [scrolled, setScrolled] = useState(false)
+    const [open, setOpen] = useState(false)
     const pathname = usePathname()
-    const isVisiblePage = pathname === "/" || pathname === "/achievements"
 
     useEffect(() => {
         const handleScroll = () => {
-            setScrolled(window.scrollY > 50)
+            setScrolled(window.scrollY > 24)
         }
-        window.addEventListener("scroll", handleScroll)
+        handleScroll()
+        window.addEventListener("scroll", handleScroll, { passive: true })
         return () => window.removeEventListener("scroll", handleScroll)
     }, [])
 
-    // Hide navbar on non-home pages (portfolio has its own back button)
-    // IMPORTANT: This must be after all hooks!
-    if (!isVisiblePage) return null
+    useEffect(() => {
+        setOpen(false)
+    }, [pathname])
+
+    useEffect(() => {
+        document.body.style.overflow = open ? "hidden" : ""
+        const main = document.querySelector("main")
+        if (main) {
+            if (open) main.setAttribute("inert", "")
+            else main.removeAttribute("inert")
+        }
+        return () => {
+            document.body.style.overflow = ""
+            main?.removeAttribute("inert")
+        }
+    }, [open])
+
+    useEffect(() => {
+        if (!open) return
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setOpen(false)
+        }
+        window.addEventListener("keydown", onKey)
+        return () => window.removeEventListener("keydown", onKey)
+    }, [open])
 
     return (
-        <motion.header
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className={`fixed top-0 w-full z-50 transition-all duration-500 ${scrolled ? "bg-black/50 backdrop-blur-md border-b border-white/5 py-4" : "bg-transparent py-8"
-                }`}
+        <>
+        <header
+            className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+                open ? "bg-[#0A0A0A]" : scrolled ? "border-b border-white/10 bg-black/80 backdrop-blur-md" : "bg-gradient-to-b from-black/50 to-transparent"
+            }`}
         >
-            <div className="w-full flex items-center justify-start pl-8 sm:pl-16 md:pl-24 lg:pl-32">
-                {/* Nav Links — Left aligned to match Hero text */}
-                <nav className="hidden md:flex items-center gap-8">
-                    <NavLink href="/" label="Home" />
-                    <NavLink href="/portfolio" label="Works" />
-                    <NavLink href="/achievements" label="Achievements" />
-                    <NavLink href="/#about" label="About" />
-                    <NavLink href="/#contact" label="Contact" />
+            <div className="flex items-center justify-between gap-4 px-5 pt-[max(0.85rem,env(safe-area-inset-top))] pb-3.5 sm:px-10 md:px-16 lg:px-24">
+                <Link
+                    href="/"
+                    className="text-[11px] font-bold uppercase tracking-[0.28em] text-white md:hidden"
+                >
+                    Kim Aswani
+                </Link>
+
+                <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
+                    {links.map((link) => (
+                        <NavLink key={link.href} href={link.href} label={link.label} active={isActive(pathname, link.href)} />
+                    ))}
                 </nav>
+
+                <button
+                    type="button"
+                    className="ml-auto inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white md:hidden"
+                    aria-expanded={open}
+                    aria-controls="mobile-nav"
+                    aria-label={open ? "Close menu" : "Open menu"}
+                    onClick={() => setOpen((value) => !value)}
+                >
+                    {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
             </div>
-        </motion.header>
+        </header>
+
+        {open && (
+            <nav
+                id="mobile-nav"
+                aria-label="Mobile"
+                className="fixed inset-0 z-40 flex flex-col bg-[#0A0A0A] px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-24 md:hidden"
+            >
+                {links.map((link) => (
+                    <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setOpen(false)}
+                        className="border-b border-white/10 py-4 font-heading text-3xl font-black uppercase tracking-tight text-white"
+                    >
+                        {link.label}
+                    </Link>
+                ))}
+            </nav>
+        )}
+        </>
     )
 }
 
-function NavLink({ href, label }: { href: string; label: string }) {
+function isActive(pathname: string, href: string) {
+    if (href === "/") return pathname === "/"
+    if (href.startsWith("/#")) return false
+    return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+function NavLink({ href, label, active }: { href: string; label: string; active: boolean }) {
     return (
         <Link
             href={href}
-            className="text-sm tracking-[0.2em] uppercase font-bold transition-colors duration-300 relative group text-zinc-500 hover:text-white"
+            aria-current={active ? "page" : undefined}
+            className="group relative text-sm font-bold uppercase tracking-[0.2em] text-white/70 transition-colors duration-300 hover:text-white aria-[current=page]:text-white"
         >
             {label}
-            <span className="absolute -bottom-2 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full opacity-50" />
+            <span className={`absolute -bottom-2 left-0 h-px bg-white transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
         </Link>
     )
 }
-

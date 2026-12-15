@@ -1,5 +1,3 @@
-"use client"
-
 import { HeroBackground } from "@/components/hero/HeroBackground"
 import { HeroTypography } from "@/components/hero/HeroTypography"
 import { WorkShowcase } from "@/components/showcase/WorkShowcase"
@@ -10,7 +8,7 @@ import { ContactForm } from "@/components/about/ContactForm"
 export default function HomeContent() {
     return (
         <main className="relative selection:bg-primary selection:text-white" style={{ background: "#0A0A0A", color: "#FAFAFA" }}>
-            <section className="relative h-screen w-full overflow-hidden">
+            <section className="relative h-[100svh] min-h-[32rem] w-full overflow-hidden">
                 <HeroBackground />
                 <HeroTypography />
             </section>

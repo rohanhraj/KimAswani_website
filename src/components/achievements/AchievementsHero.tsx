@@ -5,10 +5,10 @@ import Image from "next/image"
 
 export function AchievementsHero() {
     return (
-        <section className="relative w-full h-screen overflow-hidden bg-[#0A0A0A] flex items-center justify-center">
+        <section className="relative flex h-[100svh] min-h-[32rem] w-full items-center justify-center overflow-hidden bg-[#0A0A0A]">
             {/* Background Image with Cinematic Black Gradient Overlay */}
             <motion.div
-                initial={{ scale: 1.1, opacity: 0 }}
+                initial={false}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 1.5, ease: "easeOut" }}
                 className="absolute inset-0 z-0"
@@ -32,7 +32,7 @@ export function AchievementsHero() {
                         initial={{ y: "100%" }}
                         animate={{ y: 0 }}
                         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                        className="text-[8vw] md:text-[6vw] leading-[0.85] font-black tracking-tighter text-[#FAFAFA]"
+                        className="text-5xl font-black leading-[0.85] tracking-tighter text-[#FAFAFA] sm:text-6xl md:text-[6vw]"
                     >
                         ACHIEVE
                         <br />

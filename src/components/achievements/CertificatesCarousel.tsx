@@ -61,6 +61,7 @@ export function CertificatesCarousel() {
                                         src={cert.src}
                                         alt={cert.alt}
                                         loading="lazy"
+                                        decoding="async"
                                         className="h-full w-auto object-contain bg-black p-2 md:p-4"
                                     />
                                 </div>

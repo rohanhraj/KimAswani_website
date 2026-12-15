@@ -20,7 +20,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
     const hasLinks = item.links && item.links.length > 0;
 
     return (
-        <main className="min-h-screen bg-black text-[#FAFAFA] relative overflow-hidden font-sans selection:bg-[#EFFF00] selection:text-black">
+        <main className="relative min-h-screen overflow-hidden bg-black pt-[4.5rem] font-sans text-[#FAFAFA] selection:bg-primary selection:text-white">
             {/* Massive Background Typography */}
             <div className="fixed inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden mix-blend-difference select-none">
                 <h1 className="text-[12vw] md:text-[6vw] font-black leading-none text-white/5 whitespace-nowrap tracking-tighter uppercase transform -rotate-3 scale-[1.3] text-center">
@@ -32,13 +32,13 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
 
             {/* Content Area */}
             <div className="relative z-10 w-full min-h-screen pb-32">
-                <header className="px-6 md:px-12 py-8 md:py-12 flex items-center justify-between border-b border-white/5 backdrop-blur-xl bg-black/60 sticky top-0 z-50">
+                <header className="sticky top-[4.5rem] z-40 flex items-center justify-between border-b border-white/5 bg-black/75 px-5 py-4 backdrop-blur-xl md:px-12 md:py-5">
                     <Link
                         href="/portfolio"
-                        className="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors duration-300"
+                        className="group flex min-h-11 items-center gap-3 text-zinc-300 transition-colors duration-300 hover:text-white"
                     >
-                        <ArrowLeft className="w-5 h-5 group-hover:-translate-x-2 transition-transform duration-300" />
-                        <span className="text-xs tracking-[0.2em] uppercase font-bold">Return to Archive</span>
+                        <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-2" />
+                        <span className="text-xs font-bold uppercase tracking-[0.2em]">Return to Archive</span>
                     </Link>
                     <div className="text-[10px] md:text-xs tracking-[0.2em] font-bold text-white/40 uppercase hidden sm:block">
                         {item.category}
@@ -48,11 +48,11 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
                 <div className="px-6 md:px-12 lg:px-24 mt-16 md:mt-32 max-w-[1800px] mx-auto">
                     <div className="mb-24 md:mb-32">
                         <MotionWrapper>
-                            <h2 className="text-5xl md:text-8xl lg:text-9xl font-black uppercase tracking-tighter max-w-5xl leading-[0.85] mix-blend-difference">
+                            <h2 className="max-w-5xl break-words text-[2.6rem] font-black uppercase leading-[0.9] tracking-tighter mix-blend-difference sm:text-6xl md:text-8xl lg:text-9xl">
                                 {item.title}
                             </h2>
                             {item.subtitle && (
-                                <p className="mt-8 text-lg md:text-2xl text-zinc-400 font-light tracking-wide max-w-2xl border-l-[3px] border-[#EFFF00] pl-6">
+                                <p className="mt-8 max-w-2xl border-l-[3px] border-primary pl-6 text-lg font-light tracking-wide text-zinc-400 md:text-2xl">
                                     {item.subtitle}
                                 </p>
                             )}
@@ -72,7 +72,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
                                         key={index}
                                         href={link.url}
                                         target="_blank"
-                                        className={`group relative flex flex-col justify-between h-[280px] md:h-[380px] bg-[#050505] border border-white/10 p-8 hover:bg-[#EFFF00] hover:text-black transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                                        className={`group relative flex h-[240px] flex-col justify-between border border-white/10 bg-[#050505] p-6 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-white hover:text-black sm:h-[280px] sm:p-8 md:h-[380px] ${
                                             isStaggered ? "md:translate-y-16 lg:translate-y-24" : ""
                                         }`}
                                     >

@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { Play, ArrowLeft } from "lucide-react"
+import { Play } from "lucide-react"
 import { portfolioData, PortfolioCategory } from "@/data/portfolio"
 
 const categories: PortfolioCategory[] = [
@@ -25,26 +25,10 @@ export default function PortfolioPage() {
     )
 
     return (
-        <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA] pt-24 pb-24 px-4 sm:px-8 md:px-12 lg:px-24 font-sans selection:bg-primary selection:text-white">
-            {/* Back Home Button */}
-            <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                className="fixed top-8 left-6 md:left-12 z-50"
-            >
-                <Link
-                    href="/"
-                    className="group flex items-center gap-2 text-zinc-500 hover:text-white transition-colors duration-300"
-                >
-                    <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform duration-300" />
-                    <span className="text-sm tracking-[0.15em] uppercase font-medium">Back Home</span>
-                </Link>
-            </motion.div>
-
-            <div className="max-w-[1600px] mx-auto">
+        <main className="min-h-screen bg-[#0A0A0A] px-4 pb-24 pt-28 font-sans text-[#FAFAFA] selection:bg-primary selection:text-white sm:px-8 md:px-12 lg:px-24">
+            <div className="mx-auto max-w-[1600px]">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                     className="mb-16"
@@ -59,7 +43,7 @@ export default function PortfolioPage() {
 
                 {/* Filter Navigation */}
                 <motion.div
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
                     className="flex flex-wrap gap-3 mb-12"
@@ -68,7 +52,7 @@ export default function PortfolioPage() {
                         <button
                             key={category}
                             onClick={() => setActiveCategory(category)}
-                            className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeCategory === category
+                            className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-medium transition-all duration-300 ${activeCategory === category
                                     ? "bg-white text-black"
                                     : "bg-white/5 text-white/60 hover:bg-white/10 hover:text-white"
                                 }`}
@@ -85,7 +69,7 @@ export default function PortfolioPage() {
                             <motion.div
                                 key={item.id}
                                 layout
-                                initial={{ opacity: 0, scale: 0.95 }}
+                                initial={false}
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.4, ease: "easeInOut" }}
@@ -110,7 +94,7 @@ export default function PortfolioPage() {
                                     )}
 
                                     {/* Dark Gradient Overlay */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-95" />
+                                    <div className="work-card-shade absolute inset-0" />
 
                                     {/* Play Icon */}
                                     <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-500 group-hover:opacity-100 group-hover:scale-100">
@@ -120,11 +104,11 @@ export default function PortfolioPage() {
                                     </div>
 
                                     {/* Content */}
-                                    <div className="absolute bottom-0 left-0 p-6 sm:p-8 w-full translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-                                        <p className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-zinc-400 mb-2 uppercase">
+                                    <div className="absolute bottom-0 left-0 w-full p-5 sm:p-6">
+                                        <p className="work-card-type mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/80 sm:text-xs">
                                             {item.category}
                                         </p>
-                                        <h3 className="text-lg sm:text-xl font-bold tracking-tighter text-white uppercase leading-tight">
+                                        <h3 className="work-card-type text-lg font-bold uppercase leading-tight tracking-tighter text-white sm:text-xl">
                                             {item.title}
                                         </h3>
                                         {item.subtitle && (

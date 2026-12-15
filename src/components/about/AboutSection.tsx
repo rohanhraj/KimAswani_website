@@ -13,7 +13,7 @@ export function AboutSection() {
                     {/* Left: Animated Typography & bio */}
                     <div className="flex flex-col gap-8 order-2 lg:order-1">
                         <motion.div
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -28,7 +28,7 @@ export function AboutSection() {
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -46,7 +46,7 @@ export function AboutSection() {
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             whileInView={{ opacity: 1 }}
                             viewport={{ once: true }}
                             transition={{ duration: 1, delay: 0.4 }}
@@ -57,7 +57,7 @@ export function AboutSection() {
                         </motion.div>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.5 }}
@@ -76,19 +76,18 @@ export function AboutSection() {
                     {/* Right: The Resurrected Portrait Image */}
                     <div className="order-1 lg:order-2 relative w-full aspect-[4/5] md:aspect-square lg:aspect-[3/4] overflow-hidden rounded-sm bg-zinc-900 border border-white/10">
                         <motion.div
-                            initial={{ scale: 1.1, opacity: 0 }}
+                            initial={false}
                             whileInView={{ scale: 1, opacity: 1 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
                             className="w-full h-full relative group"
                         >
                             <Image
-                                src="/images/kim-portrait.jpg"
-                                alt="Kim Aswani Portrait"
+                                src="/images/kim-hero-bg.jpg"
+                                alt="Portrait of Kim Aswani"
                                 fill
-                                className="object-cover grayscale group-hover:grayscale-0 transition-all duration-[2s] ease-in-out"
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                                priority
+                                className="object-cover object-[center_28%]"
+                                sizes="(max-width: 1024px) 100vw, 40vw"
                             />
                             {/* Inner vignette for cinematic edge blending */}
                             <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(5,5,5,0.8)] pointer-events-none group-hover:opacity-0 transition-opacity duration-700" />

@@ -10,7 +10,7 @@ export function MediaAppearances() {
 
                 {/* Header */}
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -32,7 +32,7 @@ export function MediaAppearances() {
 
                     {/* Workshops Block */}
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-50px" }}
                         transition={{ duration: 0.6 }}
@@ -46,7 +46,7 @@ export function MediaAppearances() {
                             {[
                                 { title: "Police Dept Drone Seminar", year: "2025", desc: "Specialized tactical and surveillance drone operations.", link: "https://www.instagram.com/stories/highlights/18070502852388087/" },
                                 { title: "Mysore University Workshop", year: "2024", desc: "Intro to aerial cinematography and safety norms.", link: "https://www.instagram.com/stories/archive/18057347440830873/" },
-                                { title: "Mysore University Workshop", year: "2023", desc: "Guest faculty for visual communication students." }
+                                { title: "Mysore University, guest faculty", year: "2023", desc: "Guest faculty for visual communication students." }
                             ].map((item, i) => (
                                 item.link ? (
                                     <a href={item.link} target="_blank" rel="noopener noreferrer" key={i} className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 border-b border-white/5 hover:border-white/20 transition-colors cursor-pointer block">
@@ -76,7 +76,7 @@ export function MediaAppearances() {
 
                     {/* News & Press Block */}
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: "-50px" }}
                         transition={{ duration: 0.6, delay: 0.2 }}

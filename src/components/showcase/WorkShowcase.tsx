@@ -12,9 +12,10 @@ const showcaseItems = portfolioData.slice(0, 6)
 
 const getSizeClasses = (featured?: boolean) => {
     if (featured) {
-        return "col-span-1 md:col-span-2 lg:col-span-2 row-span-2 aspect-square md:aspect-[21/9]"
+        // On large screens the wide card spans the two stacked cards beside it, so the row ends on one line.
+        return "col-span-1 aspect-[16/10] md:col-span-2 md:aspect-[2/1] lg:col-span-2 lg:row-span-2 lg:aspect-auto lg:h-full lg:min-h-full"
     }
-    return "col-span-1 row-span-1 aspect-[4/3]"
+    return "col-span-1 aspect-[4/3]"
 }
 
 export function WorkShowcase() {
@@ -24,7 +25,7 @@ export function WorkShowcase() {
 
                 {/* Header Section */}
                 <motion.div
-                    initial={{ opacity: 0, y: 30 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -40,11 +41,11 @@ export function WorkShowcase() {
                 </motion.div>
 
                 {/* Uniform Grid Layout */}
-                <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div className="grid w-full grid-cols-1 items-stretch gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                     {showcaseItems.map((item, index) => (
                         <motion.div
                             key={item.id}
-                            initial={{ opacity: 0, y: 60, scale: 0.95 }}
+                            initial={false}
                             whileInView={{ opacity: 1, y: 0, scale: 1 }}
                             viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 1, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
@@ -65,8 +66,7 @@ export function WorkShowcase() {
                                     <div className="w-full h-full bg-gradient-to-br from-zinc-800 to-zinc-950 transition-transform duration-[1.5s] group-hover:scale-105" />
                                 )}
 
-                                {/* Dark Cinematic Overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
+                                <div className="work-card-shade absolute inset-0" />
 
                                 {/* Play Button Interaction */}
                                 <div className="absolute inset-0 flex items-center justify-center opacity-0 scale-90 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-hover:scale-100">
@@ -76,11 +76,11 @@ export function WorkShowcase() {
                                 </div>
 
                                 {/* Typography / Info */}
-                                <div className="absolute bottom-0 left-0 p-6 md:p-8 w-full flex flex-col justify-end translate-y-4 opacity-80 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0 group-hover:opacity-100">
-                                    <span className="text-primary text-xs tracking-[0.2em] font-bold uppercase mb-2">
+                                <div className="absolute bottom-0 left-0 flex w-full flex-col justify-end p-5 sm:p-6 md:p-8">
+                                    <span className="work-card-type mb-2 text-xs font-bold uppercase tracking-[0.2em] text-primary">
                                         {item.category}
                                     </span>
-                                    <h3 className="text-2xl md:text-3xl font-heading font-bold text-white tracking-tight uppercase">
+                                    <h3 className="work-card-type font-heading text-2xl font-bold uppercase tracking-tight text-white md:text-3xl">
                                         {item.title}
                                     </h3>
                                 </div>
@@ -91,7 +91,7 @@ export function WorkShowcase() {
 
                 {/* View Archive Button */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}

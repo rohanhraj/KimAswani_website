@@ -9,25 +9,13 @@ const predefinedBody = encodeURIComponent(`Hi Kim,
 
 I am reaching out to inquire about your aerial cinematography services for an upcoming project.
 
-Project Name/Type: [Insert e.g., Commercial, Feature Film, Event]
-Estimated Dates: [Insert Dates]
-Location: [Insert Location]
-Details: [Provide any creative brief or requirements]
+Project, dates, location:
 
-Looking forward to hearing from you.
-
-Best regards,
-[Your Name]
-[Your Company]`)
+Looking forward to hearing from you.`)
 
 export function ContactForm() {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [isSuccess, setIsSuccess] = useState(false)
-
-    const defaultMessageTemplate = `Project Name/Type: [Insert e.g., Commercial, Feature Film, Event]
-Estimated Dates: [Insert Dates]
-Location: [Insert Location]
-Details: [Provide any creative brief or requirements]`
 
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -68,7 +56,7 @@ Email: ${email}
         <section className="py-32 px-4 md:px-12 bg-black relative border-t border-white/5" id="contact">
             <div className="container mx-auto max-w-4xl relative z-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 50 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
@@ -83,7 +71,7 @@ Email: ${email}
                 </motion.div>
 
                 <motion.form
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.2, duration: 0.8 }}
@@ -91,64 +79,63 @@ Email: ${email}
                     className="space-y-12 max-w-2xl mx-auto"
                 >
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                        <div className="relative group">
+                        <div className="relative pt-6">
                             <input
                                 type="text"
                                 required
-                                className="w-full bg-transparent border-b border-white/20 pb-4 text-white text-lg focus:outline-none focus:border-white transition-colors peer placeholder-transparent"
+                                className="peer w-full border-b border-white/20 bg-transparent pb-4 text-lg text-white placeholder-transparent transition-colors focus:border-white focus:outline-none"
                                 id="name"
                                 name="name"
                                 placeholder="Name"
                             />
                             <label
                                 htmlFor="name"
-                                className="absolute left-0 top-0 text-white/40 text-xs uppercase tracking-[0.2em] transition-all peer-focus:-top-6 peer-focus:text-white peer-valid:-top-6 peer-valid:text-white"
+                                className="absolute left-0 top-6 text-xs uppercase tracking-[0.2em] text-white/40 transition-all peer-valid:top-0 peer-valid:text-white peer-focus:top-0 peer-focus:text-white"
                             >
                                 Name
                             </label>
                         </div>
 
-                        <div className="relative group">
+                        <div className="relative pt-6">
                             <input
                                 type="email"
                                 required
-                                className="w-full bg-transparent border-b border-white/20 pb-4 text-white text-lg focus:outline-none focus:border-white transition-colors peer placeholder-transparent"
+                                className="peer w-full border-b border-white/20 bg-transparent pb-4 text-lg text-white placeholder-transparent transition-colors focus:border-white focus:outline-none"
                                 id="email"
                                 name="email"
                                 placeholder="Email"
                             />
                             <label
                                 htmlFor="email"
-                                className="absolute left-0 top-0 text-white/40 text-xs uppercase tracking-[0.2em] transition-all peer-focus:-top-6 peer-focus:text-white peer-valid:-top-6 peer-valid:text-white"
+                                className="absolute left-0 top-6 text-xs uppercase tracking-[0.2em] text-white/40 transition-all peer-valid:top-0 peer-valid:text-white peer-focus:top-0 peer-focus:text-white"
                             >
                                 Email Address
                             </label>
                         </div>
                     </div>
 
-                    <div className="relative group pt-4">
-                        <textarea
-                            required
-                            rows={8}
-                            defaultValue={defaultMessageTemplate}
-                            className="w-full bg-transparent border-b border-white/20 pb-4 text-white text-lg focus:outline-none focus:border-white transition-colors peer placeholder-transparent resize-y leading-relaxed"
-                            id="message"
-                            name="message"
-                            placeholder="Message"
-                        />
+                    <div className="pt-2">
                         <label
                             htmlFor="message"
-                            className="absolute left-0 top-4 text-white/40 text-xs uppercase tracking-[0.2em] transition-all peer-focus:-top-4 peer-focus:text-white peer-valid:-top-4 peer-valid:text-white"
+                            className="mb-4 block text-xs uppercase tracking-[0.2em] text-white/40"
                         >
                             Project Details
                         </label>
+                        <textarea
+                            required
+                            rows={4}
+                            className="h-32 w-full resize-none border-b border-white/20 bg-transparent pb-4 text-lg leading-relaxed text-white placeholder:text-white/40 focus:border-white focus:outline-none"
+                            id="message"
+                            name="message"
+                            placeholder="Project, dates, location"
+                        />
                     </div>
 
                     <div className="flex justify-center pt-8">
                         <button
                             type="submit"
                             disabled={isSubmitting || isSuccess}
-                            className="px-12 py-4 border border-white/20 text-white uppercase tracking-[0.3em] text-sm hover:bg-white hover:text-black transition-colors duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full border border-white/20 px-12 py-4 text-sm uppercase tracking-[0.3em] text-white transition-colors duration-500 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         >
                             {isSubmitting ? (
                                 <span className="animate-pulse">Sending...</span>
@@ -163,7 +150,7 @@ Email: ${email}
 
                 {/* Social Links Sub-footer */}
                 <motion.div
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     transition={{ delay: 0.4, duration: 1 }}
