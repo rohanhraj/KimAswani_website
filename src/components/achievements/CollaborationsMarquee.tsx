@@ -7,6 +7,7 @@ const collaborations = [
     "BMRCL (Bangalore Metro Rail Corporation)",
     "ISHA Foundation, Coimbatore",
     "Karnataka Tourism Department ('My State, My Pride')",
+    "Karnataka Tourism Awards 2026, Best Influencer",
     "Shivamogga Tourism Department",
     "Udupi Tourism Department",
     "Chikmagaluru Tourism Department"

@@ -1,6 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
+import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 
 export function MediaAppearances() {
@@ -88,6 +89,13 @@ export function MediaAppearances() {
                             </h3>
 
                             <div className="flex flex-col gap-8">
+                                <Link href="/achievements#records" className="group block cursor-pointer">
+                                    <h4 className="flex items-center gap-2 text-lg font-bold uppercase tracking-tight text-white">
+                                        Karnataka Tourism Awards 2026
+                                        <ArrowUpRight className="h-4 w-4 text-zinc-600 transition-colors group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white" />
+                                    </h4>
+                                    <p className="mt-2 text-sm text-zinc-500">Best Influencer. Certificate of Excellence, presented on World Tourism Day in Bengaluru.</p>
+                                </Link>
                                 <a href="https://www.youtube.com/watch?v=QlyOS5S3wVk&t=44s" target="_blank" rel="noopener noreferrer" className="group cursor-pointer block">
                                     <h4 className="text-lg font-bold uppercase tracking-tight text-white flex items-center gap-2">
                                         Uncharted Angles Podcast

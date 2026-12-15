@@ -7,7 +7,7 @@ import { PhotoArchive } from "@/components/achievements/PhotoArchive"
 
 export const metadata = {
     title: 'Achievements | Kim Aswani',
-    description: 'Guinness World Records, global certifications, and extensive aerial portfolio of Kim Aswani, Professional Drone Pilot.',
+    description: 'Karnataka Tourism Awards 2026 Best Influencer, Guinness World Records, global certifications, and the aerial portfolio of Kim Aswani.',
 }
 
 export default function AchievementsPage() {

@@ -52,6 +52,9 @@ export function AchievementsHero() {
                     <p className="mt-4 text-sm text-zinc-500 uppercase tracking-widest font-bold">
                         Bangalore, India | ✈ 8+ Years of Aerial Experience
                     </p>
+                    <p className="mt-3 text-sm font-bold uppercase tracking-widest text-primary">
+                        Karnataka Tourism Awards 2026 · Best Influencer
+                    </p>
                 </motion.div>
             </div>
         </section>

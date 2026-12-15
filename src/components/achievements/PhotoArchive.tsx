@@ -3,6 +3,7 @@
 import { motion } from "framer-motion"
 
 const archiveImages = [
+    { src: "/images/achievements/certification/karnataka-tourism-awards-2026.jpg", alt: "Karnataka Tourism Awards 2026 Certificate of Excellence for Kim Aswani, Best Influencer" },
     { src: "/images/achievements/article.jpeg" },
     { src: "/images/achievements/Mysore Uni Drone Workshop /20241029_153817.jpg" },
     { src: "/images/achievements/Mysore Uni Drone Workshop /IMG-20241029-WA0066.jpg" },
@@ -46,7 +47,7 @@ export function PhotoArchive() {
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                     src={img.src}
-                                    alt="Achievement Archive Photo"
+                                    alt={img.alt || "Achievement archive photo"}
                                     loading="lazy"
                                     className="w-full h-auto object-contain transition-transform duration-700 ease-out group-hover:scale-105"
                                 />

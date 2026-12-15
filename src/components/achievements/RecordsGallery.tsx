@@ -7,6 +7,14 @@ export function RecordsGallery() {
     // We mix records, workshops, and general features into an asymmetric layout
     const highlightItems = [
         {
+            title: "Best Influencer, 2026",
+            description: "Certificate of Excellence at the Karnataka Tourism Awards, for contribution to tourism in Karnataka. Presented on World Tourism Day, 27 September 2026, at Anatya Palace Grounds, Bengaluru.",
+            imageSrc: "/images/achievements/karnataka-tourism-best-influencer-2026.jpg",
+            span_cols: "lg:col-span-1",
+            aspect: "aspect-[9/16]",
+            preserveColor: true
+        },
+        {
             title: "Guinness World Record (2025**)",
             description: "Member of the 3000-drone show at Mysore Dasara, forming the world's Largest Mammal in the Sky.",
             imageSrc: "/images/achievements/certification/Kim With Team and Guinness Certificate 2025.jpg",
@@ -52,7 +60,7 @@ export function RecordsGallery() {
     ]
 
     return (
-        <section className="py-32 w-full bg-[#0A0A0A] px-8 sm:px-16 md:px-24 border-b border-zinc-900">
+        <section id="records" className="py-32 w-full bg-[#0A0A0A] px-8 sm:px-16 md:px-24 border-b border-zinc-900">
             <div className="max-w-7xl mx-auto">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -80,12 +88,14 @@ export function RecordsGallery() {
                             className={`group relative overflow-hidden bg-black flex flex-col ${item.span_cols}`}
                         >
                             <div className={`relative w-full ${item.aspect} overflow-hidden block`}>
-                                <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10" />
+                                {!item.preserveColor && (
+                                    <div className="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-colors duration-700 z-10" />
+                                )}
                                 <Image
                                     src={item.imageSrc || "/images/kim_hero_landscape.png"} // fallback
                                     alt={item.title}
                                     fill
-                                    className={`object-cover scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out grayscale-[0.5] group-hover:grayscale-0 ${item.objectPosition || 'object-center'}`}
+                                    className={`object-cover scale-100 group-hover:scale-105 transition-transform duration-1000 ease-out ${item.preserveColor ? "" : "grayscale-[0.5] group-hover:grayscale-0"} ${item.objectPosition || "object-center"}`}
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                 />
                             </div>

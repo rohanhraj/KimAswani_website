@@ -7,6 +7,7 @@ import { motion } from "framer-motion"
  * The wrapper will animate on the x-axis infinitely.
  */
 const certificates = [
+    { src: "/images/achievements/certification/karnataka-tourism-awards-2026.jpg", alt: "Karnataka Tourism Awards 2026, Certificate of Excellence, Best Influencer" },
     { src: "/images/achievements/certification/Certificate 1.jpeg", alt: "Guinness World Record 2024" },
     { src: "/images/achievements/certification/Chikamagulur Certificate.jpeg", alt: "Chikmagalur Certificate" },
     { src: "/images/achievements/certification/Digital Sky UIN Registration April 2022.jpg", alt: "Digital Sky UIN Registration" },
@@ -19,7 +20,7 @@ const certificates = [
 export function CertificatesCarousel() {
 
     return (
-        <section className="py-24 bg-[#050505] overflow-hidden border-b border-zinc-900">
+        <section id="certifications" className="py-24 bg-[#050505] overflow-hidden border-b border-zinc-900">
             <div className="max-w-7xl mx-auto px-8 sm:px-16 md:px-24 mb-16">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
@@ -51,9 +52,9 @@ export function CertificatesCarousel() {
                 >
                     {[...Array(2)].map((_, setIndex) => (
                         <div key={setIndex} className="flex shrink-0 gap-8 md:gap-16 px-4 md:px-8">
-                            {certificates.map((cert, index) => (
+                            {certificates.map((cert) => (
                                 <div 
-                                    key={index}
+                                    key={`${setIndex}-${cert.src}`}
                                     className="relative h-[250px] md:h-[400px] w-auto shrink-0 group filter grayscale hover:grayscale-0 transition-all duration-700 ease-out border border-zinc-800"
                                 >
                                     {/* eslint-disable-next-line @next/next/no-img-element */}
