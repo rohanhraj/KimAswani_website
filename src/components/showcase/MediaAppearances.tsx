@@ -103,20 +103,36 @@ export function MediaAppearances() {
                                     </h4>
                                     <p className="text-zinc-500 text-sm mt-2">Discussing the evolution of drone tech in commercial advertising.</p>
                                 </a>
-                                <a href="https://www.instagram.com/p/DPORhgbEq93/" target="_blank" rel="noopener noreferrer" className="group cursor-pointer block">
-                                    <h4 className="text-lg font-bold uppercase tracking-tight text-white flex items-center gap-2">
-                                        Guinness World Record – No 1
-                                        <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors group-hover:-translate-y-1 group-hover:translate-x-1" />
-                                    </h4>
-                                    <p className="text-zinc-500 text-sm mt-2">Featured for choreography spanning the 2024 Drone Light festival.</p>
-                                </a>
-                                <a href="https://www.instagram.com/p/DPORhgbEq93/" target="_blank" rel="noopener noreferrer" className="group cursor-pointer block">
-                                    <h4 className="text-lg font-bold uppercase tracking-tight text-white flex items-center gap-2">
-                                        Guinness World Record – No 2
-                                        <ArrowUpRight className="w-4 h-4 text-zinc-600 group-hover:text-white transition-colors group-hover:-translate-y-1 group-hover:translate-x-1" />
-                                    </h4>
-                                    <p className="text-zinc-500 text-sm mt-2">Featured for choreography spanning the 2025 Drone Light festival.</p>
-                                </a>
+                                {[
+                                    {
+                                        title: "Guinness World Record, Kodagu 2024",
+                                        desc: "Aerial coverage of the largest field hockey tournament in Kodagu.",
+                                        href: "https://www.instagram.com/reel/C6DmDOFS1XZ/"
+                                    },
+                                    {
+                                        title: "Guinness World Record, Mysore Dasara 2025",
+                                        desc: "Member of the 3,000-drone show forming the world's largest mammal in the sky.",
+                                        href: "https://www.instagram.com/p/DPORhgbEq93/"
+                                    },
+                                    {
+                                        title: "Guinness World Record, Ecological Restoration 2026",
+                                        desc: "Bengaluru Urban Ecological Restoration Mission. Most plants planted by a team in 12 hours.",
+                                        href: "https://www.instagram.com/stories/highlights/18101138486167572/"
+                                    },
+                                    {
+                                        title: "Mysuru Dasara 2026",
+                                        desc: "Aerial capture of India's national bird, the peacock, formed by 3,473 drones.",
+                                        href: "https://www.instagram.com/p/Denw-xKguPq/"
+                                    }
+                                ].map((item) => (
+                                    <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer" className="group cursor-pointer block">
+                                        <h4 className="text-lg font-bold uppercase tracking-tight text-white flex items-center gap-2">
+                                            {item.title}
+                                            <ArrowUpRight className="w-4 h-4 shrink-0 text-zinc-600 group-hover:text-white transition-colors group-hover:-translate-y-1 group-hover:translate-x-1" />
+                                        </h4>
+                                        <p className="text-zinc-500 text-sm mt-2">{item.desc}</p>
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </motion.div>

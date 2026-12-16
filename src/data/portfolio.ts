@@ -180,25 +180,44 @@ export const portfolioData: PortfolioItem[] = [
     },
     {
         id: "guinness-2024",
-        title: "Guinness World Record Event 2024",
+        title: "Guinness World Record, Kodagu 2024",
+        subtitle: "Largest field hockey tournament",
         category: "Events & Shows",
         image: "/thumbnails/GWR 1 .png",
         youtubeLink: "#",
         links: [
-            { label: "Kundyolanda Hockey Carnival (1)", url: "https://www.instagram.com/p/C6DmDOFS1XZ/" },
-            { label: "Kundyolanda Hockey Carnival (2)", url: "https://www.instagram.com/p/C55sJXtof4p/" }
+            { label: "Kodagu 2024", url: "https://www.instagram.com/reel/C6DmDOFS1XZ/" }
         ]
     },
     {
         id: "guinness-2025",
-        title: "Guinness World Record Event 2025",
+        title: "Guinness World Record, Mysore Dasara 2025",
+        subtitle: "Largest mammal in the sky",
         category: "Events & Shows",
         image: "/thumbnails/GWR 2.png",
         youtubeLink: "#",
         links: [
-            { label: "Largest Mammal GWR 2025", url: "https://www.instagram.com/p/DPORhgbEq93/" },
-            { label: "Drone Show – Karnataka Map", url: "https://www.instagram.com/p/DPZDZyXgCOl/" },
-            { label: "Certificate Presentation", url: "https://www.instagram.com/stories/highlights/18059405948432517/" }
+            { label: "Mysore Dasara 2025", url: "https://www.instagram.com/p/DPORhgbEq93/" }
+        ]
+    },
+    {
+        id: "guinness-ecological-2026",
+        title: "Guinness World Record, Ecological Restoration 2026",
+        subtitle: "Bengaluru Urban Ecological Restoration Mission",
+        category: "Events & Shows",
+        youtubeLink: "#",
+        links: [
+            { label: "Ecological Restoration 2026", url: "https://www.instagram.com/stories/highlights/18101138486167572/" }
+        ]
+    },
+    {
+        id: "mysuru-dasara-2026",
+        title: "Mysuru Dasara 2026",
+        subtitle: "Peacock formation, 3,473 drones",
+        category: "Events & Shows",
+        youtubeLink: "#",
+        links: [
+            { label: "Mysuru Dasara 2026", url: "https://www.instagram.com/p/Denw-xKguPq/" }
         ]
     },
     {
