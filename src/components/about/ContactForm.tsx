@@ -4,6 +4,8 @@ import { useState } from "react"
 import { motion } from "framer-motion"
 import { Instagram, Youtube, Facebook, Mail } from "lucide-react"
 
+const INQUIRY_TO = "kimaswani@gmail.com"
+
 const predefinedSubject = encodeURIComponent("Inquiry: Aerial Cinematography Services")
 const predefinedBody = encodeURIComponent(`Hi Kim,
 
@@ -14,53 +16,65 @@ Project, dates, location:
 Looking forward to hearing from you.`)
 
 export function ContactForm() {
-    const [status, setStatus] = useState<"idle" | "sending" | "sent" | "draft">("idle")
+    const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle")
     const [notice, setNotice] = useState("")
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        setStatus("sending")
         setNotice("")
 
         const form = e.currentTarget
         const formData = new FormData(form)
-        const name = String(formData.get("name") || "")
-        const email = String(formData.get("email") || "")
-        const message = String(formData.get("message") || "")
+        if (String(formData.get("company") || "").trim()) {
+            form.reset()
+            setStatus("sent")
+            setNotice(`Sent to ${INQUIRY_TO}.`)
+            return
+        }
+
+        const name = String(formData.get("name") || "").trim()
+        const email = String(formData.get("email") || "").trim()
+        const message = String(formData.get("message") || "").trim()
+        setStatus("sending")
 
         try {
-            const response = await fetch("/api/inquiry", {
+            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_TO)}`, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
+                headers: {
+                    Accept: "application/json",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+                body: new URLSearchParams({
                     name,
                     email,
                     message,
-                    company: formData.get("company") || "",
+                    _subject: `Website inquiry from ${name}`,
+                    _replyto: email,
+                    _template: "table",
+                    _captcha: "false",
                 }),
+                signal: AbortSignal.timeout(90000),
             })
             const result = await response.json().catch(() => null)
+            const sent = result?.success === true || result?.success === "true"
 
-            if (response.ok && result?.ok) {
+            if (sent) {
                 form.reset()
                 setStatus("sent")
-                setNotice("Sent to Kim.")
-                return
-            }
-
-            if (result?.code === "unconfigured" && typeof result.email === "string") {
-                const body = `Hi Kim,\n\n${message}\n\nName: ${name}\nEmail: ${email}\n`
-                window.location.href = `mailto:${result.email}?subject=${encodeURIComponent(`Website inquiry from ${name}`)}&body=${encodeURIComponent(body)}`
-                setStatus("draft")
-                setNotice(`This opened a draft to ${result.email} in your email app. Send that draft, or it will not reach Kim.`)
+                setNotice(`Sent to ${INQUIRY_TO}.`)
                 return
             }
 
             setStatus("idle")
-            setNotice(result?.error || "The inquiry could not be sent.")
+            const detail = typeof result?.message === "string" ? result.message : ""
+            setNotice(
+                detail.toLowerCase().includes("activation")
+                    ? `A confirmation is waiting in ${INQUIRY_TO}. After that one click, inquiries arrive there.`
+                    : `The inquiry could not be sent. Email ${INQUIRY_TO} directly.`
+            )
         } catch {
             setStatus("idle")
-            setNotice("The inquiry could not be sent.")
+            setNotice(`The inquiry could not be sent. Email ${INQUIRY_TO} directly.`)
         }
     }
 
