@@ -14,42 +14,54 @@ Project, dates, location:
 Looking forward to hearing from you.`)
 
 export function ContactForm() {
-    const [isSubmitting, setIsSubmitting] = useState(false)
-    const [isSuccess, setIsSuccess] = useState(false)
+    const [status, setStatus] = useState<"idle" | "sending" | "sent" | "draft">("idle")
+    const [notice, setNotice] = useState("")
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
-        setIsSubmitting(true)
+        setStatus("sending")
+        setNotice("")
 
-        const formData = new FormData(e.currentTarget)
-        const name = formData.get("name")
-        const email = formData.get("email")
-        const message = formData.get("message")
+        const form = e.currentTarget
+        const formData = new FormData(form)
+        const name = String(formData.get("name") || "")
+        const email = String(formData.get("email") || "")
+        const message = String(formData.get("message") || "")
 
-        // Format the email body cleanly with all provided details
-        const formattedBody = `Hi Kim,
+        try {
+            const response = await fetch("/api/inquiry", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    message,
+                    company: formData.get("company") || "",
+                }),
+            })
+            const result = await response.json().catch(() => null)
 
-I have submitted an inquiry via your website. Here are the details:
+            if (response.ok && result?.ok) {
+                form.reset()
+                setStatus("sent")
+                setNotice("Sent to Kim.")
+                return
+            }
 
-Message/Details:
-${message}
+            if (result?.code === "unconfigured" && typeof result.email === "string") {
+                const body = `Hi Kim,\n\n${message}\n\nName: ${name}\nEmail: ${email}\n`
+                window.location.href = `mailto:${result.email}?subject=${encodeURIComponent(`Website inquiry from ${name}`)}&body=${encodeURIComponent(body)}`
+                setStatus("draft")
+                setNotice(`This opened a draft to ${result.email} in your email app. Send that draft, or it will not reach Kim.`)
+                return
+            }
 
-Sender Information:
-Name: ${name}
-Email: ${email}
-`
-        
-        const mailtoLink = `mailto:kimaswani@gmail.com?subject=${encodeURIComponent(`Website Inquiry from ${name}`)}&body=${encodeURIComponent(formattedBody)}`
-        window.location.href = mailtoLink
-
-        setTimeout(() => {
-            setIsSubmitting(false)
-            setIsSuccess(true)
-            // Reset form success state after a delay
-            setTimeout(() => setIsSuccess(false), 5000)
-            const form = e.target as HTMLFormElement;
-            form.reset();
-        }, 1500)
+            setStatus("idle")
+            setNotice(result?.error || "The inquiry could not be sent.")
+        } catch {
+            setStatus("idle")
+            setNotice("The inquiry could not be sent.")
+        }
     }
 
     return (
@@ -114,6 +126,15 @@ Email: ${email}
                         </div>
                     </div>
 
+                    <input
+                        type="text"
+                        name="company"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        aria-hidden="true"
+                        className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                    />
+
                     <div className="pt-2">
                         <label
                             htmlFor="message"
@@ -131,20 +152,23 @@ Email: ${email}
                         />
                     </div>
 
-                    <div className="flex justify-center pt-8">
+                    <div className="flex flex-col items-center gap-4 pt-8">
                         <button
                             type="submit"
-                            disabled={isSubmitting || isSuccess}
+                            disabled={status === "sending" || status === "sent"}
                             className="w-full border border-white/20 px-12 py-4 text-sm uppercase tracking-[0.3em] text-white transition-colors duration-500 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         >
-                            {isSubmitting ? (
+                            {status === "sending" ? (
                                 <span className="animate-pulse">Sending...</span>
-                            ) : isSuccess ? (
+                            ) : status === "sent" ? (
                                 <span>Message Sent</span>
                             ) : (
                                 "Submit Inquiry"
                             )}
                         </button>
+                        {notice && (
+                            <p className="max-w-md text-center text-sm leading-relaxed text-white/60">{notice}</p>
+                        )}
                     </div>
                 </motion.form>
 
