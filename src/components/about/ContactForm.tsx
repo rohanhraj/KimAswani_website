@@ -35,30 +35,27 @@ export function ContactForm() {
         const name = String(formData.get("name") || "").trim()
         const email = String(formData.get("email") || "").trim()
         const message = String(formData.get("message") || "").trim()
+        const openDirectEmail = () => {
+            const subject = encodeURIComponent(`Website inquiry from ${name}`)
+            const body = encodeURIComponent(`${message}\n\n${name}\n${email}`)
+            window.location.href = `mailto:${INQUIRY_TO}?subject=${subject}&body=${body}`
+        }
         setStatus("sending")
 
         try {
-            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(INQUIRY_TO)}`, {
+            const response = await fetch("/api/inquiry", {
                 method: "POST",
-                headers: {
-                    Accept: "application/json",
-                    "Content-Type": "application/x-www-form-urlencoded",
-                },
-                body: new URLSearchParams({
+                headers: { Accept: "application/json", "Content-Type": "application/json" },
+                body: JSON.stringify({
                     name,
                     email,
                     message,
-                    _subject: `Website inquiry from ${name}`,
-                    _replyto: email,
-                    _template: "table",
-                    _captcha: "false",
+                    company: String(formData.get("company") || ""),
                 }),
-                signal: AbortSignal.timeout(90000),
+                signal: AbortSignal.timeout(20000),
             })
             const result = await response.json().catch(() => null)
-            const sent = result?.success === true || result?.success === "true"
-
-            if (sent) {
+            if (response.ok && result?.ok) {
                 form.reset()
                 setStatus("sent")
                 setNotice(`Sent to ${INQUIRY_TO}.`)
@@ -66,12 +63,12 @@ export function ContactForm() {
             }
 
             setStatus("idle")
-            const detail = typeof result?.message === "string" ? result.message : ""
-            setNotice(
-                detail.toLowerCase().includes("activation")
-                    ? `A confirmation is waiting in ${INQUIRY_TO}. After that one click, inquiries arrive there.`
-                    : `The inquiry could not be sent. Email ${INQUIRY_TO} directly.`
-            )
+            if (result?.code === "unconfigured") {
+                openDirectEmail()
+                setNotice(`Your email app is opening a message to ${INQUIRY_TO}. Send it to reach Kim.`)
+                return
+            }
+            setNotice(`The inquiry could not be sent. Email ${INQUIRY_TO} directly.`)
         } catch {
             setStatus("idle")
             setNotice(`The inquiry could not be sent. Email ${INQUIRY_TO} directly.`)
